@@ -1,0 +1,162 @@
+@use '../layout/variables' as v;
+@use '../layout/mixins' as m;
+
+// ændringer til tablets og mindre skærme
+@media (max-width: 1024px) {
+  // layout bliver lodret i stedet for vandret
+  .layout {
+    flex-direction: column;
+  }
+
+  // sidebar fylder nu hele bredden og får margin i bunden
+  .sidebar {
+    width: 100%;
+    margin-bottom: v.$spacing-xl;
+  }
+
+  // vis toggle-knappen til filtre
+  .toggle-filters-btn {
+    display: flex !important;
+  }
+
+  // content sektionen fylder nu 100%
+  .content {
+    width: 100%;
+  }
+
+  // top media sektion (f.eks. film/serie poster + info)
+  .top-media {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "title title"
+      "poster info"
+      "trailer trailer";
+
+    // poster billeder tilpasses med radius
+    .poster img {
+      @include m.img-cover(v.$radius-md);
+    }
+
+    // trailer iframe fylder hele bredden med korrekt aspect ratio så den ikke bare er lille
+    .trailer {
+      iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+      }
+    }
+  }
+
+  // kortgrid med mindre kolonner på tablet
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  // bruger-sidebar tilpasses på tablet
+  .user-sidebar {
+    width: 100%;
+    box-sizing: border-box;
+    padding: v.$spacing-lg v.$spacing-xl;
+    border-radius: v.$radius-lg;
+    margin-bottom: v.$spacing-xl;
+    overflow-x: hidden;
+  }
+
+  // beskrivelse + reviews sektion bliver en kolonne
+  .desc-reviews-container {
+    grid-template-columns: 1fr;
+  }
+
+  .show-overlay-btn {
+    display: block;
+  }
+
+  .poster .hover-overlay {
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+  }
+
+  .poster .hover-overlay.active {
+    transform: translateY(0);
+    background: rgba(0,0,0,0.6);
+  }
+    .poster:hover .hover-overlay {
+    transform: translateY(100%); 
+  }
+}
+
+// ændringer til mobil
+@media (max-width: 768px) {
+  // skjul desktop-nav
+  .desktop-nav {
+    display: none !important;
+  }
+
+  // top media layout ændres for smalle skærme
+  .top-media {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "title poster"
+      "info info"
+      "trailer trailer";
+  }
+
+  // header bliver sticky øverst
+  .header {
+    padding: v.$spacing-xl v.$spacing-xl;
+    position: sticky;
+    top: 0;
+    z-index: 998;
+  }
+
+
+  // kortene fylder 90% af højden
+  .content .card {
+    display: flex;
+    flex-direction: column;
+    height: 90%;
+  }
+
+  .search-grid .card {
+    display: flex;
+    flex-direction: column;
+    height: 90%;
+  }
+
+  // søgebar styling inde i mobilmenu
+  .search {
+    margin: v.$spacing-md 0;
+
+    input {
+      width: 100%;
+      padding: v.$spacing-sm;
+      border-radius: v.$radius-pill;
+      border: none;
+      outline: none;
+      font-size: v.$font-size-xl;
+      color: v.$text-light;
+      background: rgba(255, 255, 255, 0.1);
+
+      &:focus {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    }
+  }
+}
+
+// desktop-specifik styling
+@media (min-width: 769px) {
+  // skjul hamburger-menuknap på desktop
+  .menu-btn {
+    display: none !important;
+  }
+
+  // skjul mobilmenu på desktop
+  .nav.bottom-header {
+    display: none !important;
+  }
+
+  // vis desktop-menu
+  .desktop-nav {
+    display: flex;
+  }
+}

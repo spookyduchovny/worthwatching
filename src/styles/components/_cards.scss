@@ -1,0 +1,309 @@
+@use '../layout/variables' as v;
+@use '../layout/mixins' as m;
+
+// Card-container
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 95%;
+  background: v.$bg-card;
+  border-radius: 10px;
+  padding: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: none;
+  cursor: default;
+  position: relative;
+  gap: 0.8em;
+  
+  .card-link-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+
+  // Styling for billedet inde i card'et
+  img { 
+    width: 100%; 
+    border-radius: 4px;
+  }
+
+  // Styling for kortets titel (h3)
+  h3 { 
+  margin: 0.4rem 0 0.15rem; 
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem); 
+  font-weight: 600;
+  line-height: 1.25;  
+  }
+  
+  // Tags-sektionen (som beskriver genre, vibes, osv.)
+  .tags.genres span {
+    background: #6449df9c; 
+    border: 1px solid #1e40af; 
+    color: #fff; 
+  }
+
+  // Vibes beholder nu standard styling
+  .tags.vibes span {
+    background: #1f1f24; // som før
+    border: 1px solid #333;
+    color: #fff;
+  }
+
+  .tags span {
+    background: #1f1f24;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #333;
+    margin-right: 0.2rem;
+    font-size: clamp(0.65rem, 1vw, 0.75rem);
+    white-space: nowrap; // Undgå tekstbrud
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis; // Vis "..." hvis tekst er for lang
+  }
+
+  // Status-sektionen (f.eks. om filmen er færdig, ongoing, osv.)
+  .status { 
+    color: v.$text-muted-soft; 
+    font-size: clamp(0.6rem, 1vw, 0.75rem); 
+    margin-top: 0.4rem; 
+  }
+
+
+    .status-badge{
+      z-index: 2;
+}
+}
+
+// Poster-container (holder billede og overlay)
+.poster {
+  position: relative;
+  overflow: hidden; 
+  border-radius: 4px; 
+  
+  img { 
+    width: 100%; 
+    display: block;
+    object-fit: cover; 
+  }
+
+  // Hover-overlay (viser ekstra information når musen er over posteren)
+  .hover-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.6rem;
+    background: rgba(0,0,0,0.45); 
+    backdrop-filter: blur(6px); 
+    color: v.$text-light;
+    transform: translateY(100%);
+    transition: 0.25s ease;
+    font-size: 0.8rem;
+    display: flex;
+    pointer-events: auto; // så hover virker
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  // Hover-effekt for overlay (overlay kommer op, når musen er over billedet)
+  &:hover .hover-overlay {
+    transform: translateY(0);
+  }
+}
+
+/* Knap kun synlig på mobil */
+.show-overlay-btn {
+  display: none;
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-align: center;
+
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.5);
+  }
+}
+
+// Labels (Instruktør, Cast osv.)
+.hover-overlay p span {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+// Meta-chips (år + runtime)
+.hover-overlay .meta {
+  display: flex;
+  margin-bottom: 0.25rem;
+}
+
+.hover-overlay .meta span {
+  background: #000;
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(0px);
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+// Film-detail sektion (for detaljeret visning af film/serie)
+.film-detail {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+// Card-link (bruges til at gøre hele kortet klikkeligt)
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+// Media badge (vises som mærke for film/serier)
+.media-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  z-index: 2;
+
+  // Badge for film
+  &.movie {
+    background: #e50914;
+    color: white;
+  }
+
+  // Badge for tv-serier
+  &.tv {
+    background: #1db954; 
+    color: white;
+  }
+}
+
+// Status-badge (vises for at vise status på f.eks. "ongoing", "afsluttet")
+.status-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;  // Placering på modsatte hjørne af media-badge
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: v.$text-light;
+  background: rgba(50,50,70,0.7);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+/* Rating kasse */
+.rating-box {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+
+  color: #21d07a;
+  background: rgba(33, 208, 122, 0.15);
+  border: 1px solid rgba(33, 208, 122, 0.35);
+
+  width: fit-content;
+}
+
+/* Streaming kasse */
+.streaming-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.7rem;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.streaming-box .label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: v.$text-muted-soft;
+  white-space: nowrap;
+}
+
+.streaming-box .logos {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;  
+}
+
+.streaming-box img {
+  height: 2em;
+  width: auto;
+  display: block;
+}
+
+//Forhindrer "lysning" af hele kortet på klik
+.card-link,
+.show-overlay-btn,
+.status-badge {
+  cursor: pointer;
+  outline: none;
+}
+
+// Fokus-tilstand for keyboardbrugere
+.card-link:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.show-overlay-btn:focus-visible,
+.status-badge:focus-visible {
+  outline: 2px solid #3b82f6; // synlig kun på elementet
+  outline-offset: 2px;
+  background: inherit; // så det ikke “lyser op” hele kortet
+}
+
+.card-link:active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.show-overlay-btn:active,
+.status-badge:active {
+  background: inherit;  // behold badge/knap baggrund, men undgå hele kortets “lysning”
+  box-shadow: none;
+}

@@ -1,0 +1,147 @@
+@use '../layout/variables' as v;
+@use '../layout/mixins' as m;
+
+header {
+  // Hovedheader-container med flex layout, padding og baggrund
+  @include m.flex(center, space-between, v.$spacing-lg);
+  padding: v.$spacing-sm v.$spacing-xl;
+  background: #1a1a33; // Fast baggrundsfarve
+  box-shadow: v.$shadow-strong;
+  border-radius: 0 0 v.$radius-lg v.$radius-lg;
+  flex-wrap: wrap;
+  position: relative;
+
+  // VENSTRE SIDE AF HEADER (logo + navigation)
+  .header-left {
+    @include m.flex(flex-end, flex-end, v.$spacing-xl);
+
+    // Logo (lige pt. er det bare tekst men kunne potentielt være et rigtigt logo)
+    .logo {
+      font-weight: 900;
+      font-size: v.$font-size-xl;
+      color: v.$text-light;
+      text-decoration: none;
+      transition: color 0.3s;
+
+      &:hover {
+        color: v.$primary-light;
+      }
+    }
+
+    // Navigation links
+    .nav {
+      @include m.flex(center, flex-start, v.$spacing-md);
+
+      a {
+        position: relative;
+        color: v.$text-light;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: v.$font-size-lg;
+        padding: 0.3rem 0.5rem;
+        transition: all 0.3s;
+
+        &:hover {
+          color: v.$primary-light;
+          background: rgba(255, 255, 255, 0.05);
+          box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+          border-radius: v.$radius-sm;
+        }
+
+        // Understregning ved hover
+        &::after {
+          content: '';
+          display: block;
+          width: 0;
+          height: 2px;
+          background: v.$primary-light;
+          transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+          width: 100%;
+        }
+
+        // Ikoner i navigationen
+        i {
+          font-size: v.$font-size-md;
+        }
+      }
+    }
+  }
+
+  // HØJRE SIDE AF HEADER (f.eks. menu-knap)
+  .header-right {
+    @include m.flex(center, flex-start, v.$spacing-md);
+
+    .menu-btn {
+      display: flex;
+      background: none;
+      border: none;
+      color: v.$text-light;
+      font-size: v.$font-size-xl;
+      cursor: pointer;
+      transition: color 0.2s;
+
+      &:hover {
+        color: v.$primary-light;
+      }
+    }
+  }
+
+  // MOBIL MENU (skjult som standard, vises når .open tilføjes)
+  .nav.bottom-header {
+    position: fixed;
+    top: 0;
+    right: -100%; // Skjult til højre
+    height: 100vh;
+    width: 60%;
+    background: #1a1a33;
+    display: flex;
+    flex-direction: column;
+    padding: v.$spacing-lg;
+    box-shadow: v.$shadow-strong;
+    transition: right 0.3s ease;
+    z-index: 999;
+
+    // Luk-knap til mobilmenu
+    .close-btn {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      color: v.$text-light;
+      font-size: 2rem;
+      cursor: pointer;
+      margin-bottom: v.$spacing-md;
+      transition: color 0.2s;
+
+      i {
+        pointer-events: none;
+      }
+
+      &:hover {
+        color: v.$primary-light;
+      }
+    }
+
+    // Åben-menu klasse
+    &.open {
+      right: 0; // Skub menu ind på skærmen
+    }
+
+    // Links i mobilmenu
+    a {
+      padding: v.$spacing-sm 0;
+      font-size: v.$font-size-xl;
+      color: v.$text-light;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: color 0.2s;
+
+      &:hover {
+        color: v.$primary-light;
+      }
+    }
+  }
+}

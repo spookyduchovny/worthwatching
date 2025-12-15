@@ -1,0 +1,153 @@
+@use '../layout/_variables' as v;
+
+.layout {
+  display: flex;
+  padding: v.$spacing-xl;
+  gap: v.$spacing-xl;
+  flex-wrap: nowrap;
+}
+
+//Sidebar
+.sidebar {
+  width: clamp(250px, 30%, 400px);
+  background: v.$bg-card;
+  padding: v.$spacing-lg;
+  border-radius: v.$radius-lg;
+  border: 1px solid v.$border;
+  border-color: inherit;
+  box-sizing: border-box;
+
+    &.hidden {
+    transform: translateY(100%); // skub den ud af bunden
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.visible {
+    transform: translateY(0); // synlig
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  h3 { margin-bottom: v.$spacing-sm; }
+  h4 { margin: v.$spacing-md 0 v.$spacing-xs; }
+
+  .facet-group {
+    margin-bottom: v.$spacing-lg;
+  }
+
+
+  // Chips
+
+  .sidebar .chips-streaming {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sidebar .chips-streaming button {
+  padding: 0.2rem 0.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.sidebar .chips-streaming button.active {
+  border-color: inherit;
+}
+
+.chips button {
+  background: v.$bg-card;
+  border: 1px solid v.$border;
+  padding: 0.3rem 0.6rem;
+  margin-right: 0.3rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: v.$text-light;
+  transition: 0.2s;
+
+  &:hover {
+    background: v.$primary;
+    border-color: v.$primary;
+    color: #fff;
+  }
+
+  &.active {
+    background: v.$primary; 
+    border-color: v.$primary; 
+    color: #fff;       
+  }
+}
+
+  .chips-streaming img {
+    width: 48px;
+    height: 48px;
+  }
+
+// RESET-KNAPPEN
+.reset {
+  margin-top: v.$spacing-lg;
+  width: 100%;
+  padding: 0.5rem;
+  background: v.$bg-card;
+  border: 1px solid v.$border;
+  border-radius: v.$radius-sm;
+  color: v.$text-light;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: v.$primary;
+    color: #fff;
+  }
+}
+
+// TOGGLE FILTER-KNAP
+.toggle-filters-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem auto 0; 
+  padding: 0.5rem 1rem;
+  background: #4b3f72; 
+  color: #fff;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.25s, transform 0.25s;
+
+  i {
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background: #3a2d5b; 
+    transform: scale(1.05);
+  }
+}
+
+}
+
+//Content grid
+.content {
+  flex: 1 1 clamp(400px, 70%, 100%);
+
+  .grid {
+    display: grid;
+    gap: v.$spacing-lg;
+
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(clamp(250px, 15vw, 350px), 1fr)
+    );
+  }
+  
+}

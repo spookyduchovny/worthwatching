@@ -1,0 +1,107 @@
+@use '../layout/variables' as *;
+
+// flexbox med align, justify og gap
+@mixin flex($align: center, $justify: flex-start, $gap: 0) {
+  display: flex;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+// grid med auto-fill / auto-fit og min-width
+@mixin auto-grid($min: 200px, $gap: $spacing-lg) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($min, 1fr));
+  gap: $gap;
+}
+
+// standard knap styling med farve, padding og radius
+@mixin button(
+  $bg: $primary,
+  $color: $text-light,
+  $padding-y: $spacing-sm,
+  $padding-x: $spacing-md,
+  $radius: $radius-md
+) {
+  background: $bg;
+  color: $color;
+  border: none;
+  border-radius: $radius;
+  padding: $padding-y $padding-x;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+// card styling med baggrund, border, padding, radius og shadow
+@mixin card(
+  $bg: $bg-card-dark,
+  $border: $border-color,
+  $padding: $spacing-lg,
+  $radius: $radius-md,
+  $shadow: $shadow-soft
+) {
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: $padding;
+  box-shadow: $shadow;
+}
+
+// hover-effekt der løfter elementet lidt
+@mixin hover-lift($amount: -3px) {
+  transition: $transition;
+  &:hover {
+    transform: translateY($amount);
+  }
+}
+
+// billedecover til cover og radius
+@mixin img-cover($radius: $radius-sm) {
+  width: 100%;
+  border-radius: $radius;
+  object-fit: cover;
+  display: block;
+}
+
+// tooltip styling med baggrund, farve, padding, radius og shadow
+@mixin tooltip(
+  $bg: $bg-card-dark,
+  $color: $text-light,
+  $padding: $spacing-sm,
+  $radius: $radius-sm,
+  $shadow: $shadow-soft
+) {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  background: $bg;
+  color: $color;
+  padding: $padding;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  font-size: $font-size-sm;
+  line-height: 1.2;
+  transition: opacity $transition;
+  pointer-events: none;
+  z-index: 10;
+}
+
+// centrering af element absolut i midten
+@mixin abs-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// multiline text clamp med antallet af linjer
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

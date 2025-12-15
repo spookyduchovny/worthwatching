@@ -1,0 +1,59 @@
+@use '../layout/variables' as v;
+@use '../layout/mixins' as m;
+
+// Desktop søgebar
+.search {
+  position: relative;
+  @include m.flex(center);
+
+  // Input-felt
+  input {
+    padding: v.$spacing-sm 2.5rem v.$spacing-sm v.$spacing-sm;
+    border-radius: v.$radius-pill;
+    border: none;
+    outline: none;
+    font-size: v.$font-size-base;
+    background: rgba(255, 255, 255, 0.15);
+    color: v.$text-light;
+    transition: background 0.3s, box-shadow 0.3s;
+
+    // Placeholder-tekst
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    // Fokus-effekt
+    &:focus {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+    }
+  }
+
+  // Søg-ikon inde i input
+  i {
+    position: absolute;
+    right: 0.8rem;
+    color: v.$text-light;
+    font-size: v.$font-size-base;
+  }
+}
+
+// Sidewrapper for søgesiden
+.search-page {
+  padding: 1.5rem;
+}
+
+// H1 på søgesiden
+.search-page h1 {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+}
+
+// Grid-layout for søgeresultater
+.search-grid {
+  display: grid;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(250px, 15vw, 350px), 1fr));
+  gap: v.$spacing-lg;
+  padding: 0;
+  margin: 0;
+}

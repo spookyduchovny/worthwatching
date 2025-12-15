@@ -1,0 +1,55 @@
+// BASE COLORS
+$bg-dark: #10101f;
+$bg-card: #1a1a33;
+$bg-card-dark: #14142a;
+$bg-header: #222777;
+
+$text-light: #e0f7ff;
+$text-muted: #DDCE8A;
+$text-muted-strong: rgb(0, 240, 248);
+$text-muted-soft: rgba(255,255,255,0.6);
+
+$primary: #8a8aff;  
+$primary-light: #b3b3ff; 
+$secondary: #00ffff;      
+$hover-gold: #66ffff; 
+$border: #333366;
+
+// Generelt
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: $bg-dark;
+  color: $text-light;
+}
+
+// BORDERS + RADIUS
+$border-color: #333;
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 12px;
+$radius-xl: 12px;
+$radius-pill: 999px;
+
+// SHADOWS
+$shadow-soft: 0 2px 6px rgba(0,0,0,0.35);
+$shadow-strong: 0 4px 12px rgba(0,0,0,0.5);
+
+// SPACING
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 0.75rem;
+$spacing-lg: 1rem;
+$spacing-xl: 1.5rem;
+$spacing-xxl: 2rem;
+
+//FONT SIZES (INCL. CLAMPS)
+$font-size-xs: clamp(0.65rem, 1vw, 0.8rem);
+$font-size-sm: clamp(0.75rem, 1vw, 0.9rem);
+$font-size-base: clamp(0.85rem, 1.5vw, 1rem);
+$font-size-md: clamp(0.9rem, 1.5vw, 1.1rem);
+$font-size-lg: clamp(1rem, 2vw, 1.2rem);
+$font-size-xl: clamp(1.2rem, 2.5vw, 1.8rem);
+
+// TRANSITIONS
+$transition: 0.2s ease;

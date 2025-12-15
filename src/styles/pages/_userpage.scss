@@ -1,0 +1,223 @@
+@use '../layout/variables' as v;
+@use '../layout/mixins' as m;
+
+// ===== USER HEADER =====
+.user-header {
+  @include m.flex(center, space-between, v.$spacing-md);
+  flex-wrap: wrap;
+  padding: v.$spacing-lg;
+  background: v.$bg-card-dark;
+
+  .logo {
+    font-weight: bold;
+    font-size: v.$font-size-xl;
+    color: v.$text-light;
+  }
+
+  .user-nav {
+    @include m.flex(center, flex-start, v.$spacing-sm);
+
+    a {
+      text-decoration: none;
+      color: v.$text-light;
+      font-size: v.$font-size-sm;
+      transition: v.$transition;
+
+      &:hover { opacity: 0.7; }
+    }
+  }
+
+  .user-search {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    margin-top: v.$spacing-sm;
+
+    input {
+      width: clamp(200px, 80%, 400px);
+      padding: v.$spacing-sm;
+      border-radius: v.$radius-sm;
+      border: none;
+      background: v.$bg-card;
+      color: v.$text-light;
+      font-size: v.$font-size-sm;;
+    }
+  }
+}
+
+// ===== MAIN LAYOUT =====
+.user-main {
+  @include m.flex(flex-start, flex-start, v.$spacing-lg);
+  flex-wrap: wrap;
+  padding: v.$spacing-lg;
+}
+
+// ===== SIDEBAR =====
+.user-sidebar {
+  width: clamp(250px, 25%, 300px);
+  background: v.$bg-card-dark;
+  padding: v.$spacing-lg;
+  border-radius: v.$radius-md;
+  flex-shrink: 0;
+
+  .profile {
+    text-align: center;
+    margin-bottom: v.$spacing-md;
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: v.$spacing-xs;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: v.$font-size-base;;
+      color: v.$text-light;
+    }
+  }
+
+  .user-menu {
+    p {
+      margin: v.$spacing-xs 0;
+      color: v.$text-light;
+      font-size: v.$font-size-sm;;
+    }
+
+    button {
+      @include m.button(v.$primary, v.$text-light, v.$spacing-xs, v.$spacing-md, v.$radius-sm);
+      width: 100%;
+      margin: v.$spacing-xs 0;
+    }
+  }
+}
+
+// ===== CONTENT =====
+.user-content {
+  flex: 1 1 clamp(400px, 70%, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-lg;
+
+  .user-section {
+    h2 {
+      margin-bottom: v.$spacing-md;
+      color: v.$text-light;
+    }
+
+    .user-grid {
+      @include m.auto-grid(220px, v.$spacing-md);
+
+        .watchlist-btn {
+          @include m.button(v.$primary, v.$text-light, v.$spacing-xs, v.$spacing-sm, v.$radius-sm);
+        }
+
+        .vote-review {
+          @include m.flex(center, flex-start, v.$spacing-xs);
+
+          button {
+            @include m.button(v.$bg-card-dark, v.$text-light, v.$spacing-xs, v.$spacing-sm, v.$radius-sm);
+          }
+        }
+      }
+    }
+  }
+
+// ===== USER SECTION HEADER =====
+.user-section-header {
+  @include m.flex(start, flex-start, v.$spacing-sm);
+  margin-bottom: v.$spacing-xs;
+
+  h2 {
+    margin: v.$spacing-xs 0;
+    color: v.$text-light;
+    font-size: v.$font-size-md;
+  }
+
+  .add-user-container {
+    @include m.flex(center, flex-start, v.$spacing-xs);
+
+    .add-user-btn {
+      @include m.button(v.$primary, v.$text-light, v.$spacing-xs, v.$spacing-sm, v.$radius-sm);
+    }
+
+    .info-tooltip {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+
+      i { color: v.$primary; font-size: v.$font-size-sm; }
+
+      .tooltip-text {
+        @include m.tooltip(v.$bg-card-dark, v.$text-light, v.$spacing-sm, v.$radius-sm, v.$shadow-soft);
+      }
+
+      &:hover .tooltip-text {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// ===== USER STATS =====
+.user-stats {
+  margin-bottom: v.$spacing-lg;
+
+  h2 {
+    margin-bottom: v.$spacing-md;
+    font-size: v.$font-size-md;
+  }
+
+  .stats-grid {
+    @include m.auto-grid(160px, v.$spacing-md);
+  }
+
+  .stat-card {
+    @include m.card(v.$bg-card-dark, v.$border-color, v.$spacing-md, v.$radius-sm, v.$shadow-soft);
+
+    h3 { margin-bottom: v.$spacing-xs; color: v.$text-muted; font-size: v.$font-size-sm; }
+
+    .stat-number {
+      font-size: v.$font-size-md;
+      font-weight: bold;
+      color: v.$text-light;
+    }
+  }
+}
+
+// ===== PROGRESS =====
+.progress-section {
+  @include m.card(v.$bg-card-dark, v.$border-color, v.$spacing-md, v.$radius-md, v.$shadow-soft);
+  margin-bottom: v.$spacing-lg;
+
+  h2 { margin-bottom: v.$spacing-sm; font-size: v.$font-size-md; }
+
+  .progress-list p {
+    margin: v.$spacing-xs 0;
+    color: v.$text-light;
+    font-size: v.$font-size-sm;
+
+    strong { color: v.$primary; }
+  }
+}
+
+// ===== CUSTOM LISTS =====
+.custom-lists {
+  @include m.auto-grid(160px, v.$spacing-md);
+  margin-bottom: v.$spacing-lg;
+
+  .list-card {
+    @include m.card(v.$bg-card-dark, v.$border-color, v.$spacing-md, v.$radius-sm, v.$shadow-soft);
+
+    h3 { margin-bottom: v.$spacing-xs; font-size: v.$font-size-sm; }
+
+    p { margin: 0; font-size: v.$font-size-xs; color: v.$text-muted; }
+  }
+}
+
+.add-list-btn {
+  @include m.button(v.$primary, v.$text-light, v.$spacing-xs, v.$spacing-sm, v.$radius-sm);
+}

@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Sørg for at assets altid serveres direkte
+RewriteRule ^assets/ - [L]
+
+# Hvis fil eller mappe findes, brug den
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Ellers: send ALT til index.html (React Router)
+RewriteRule ^ index.html [L]
